@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ostealogiya viktorinasi</title>
+<style>
+:root{--bg:#f5f3ee;--card:#fff;--text:#262420;--muted:#74706a;--acc:#b5651d;--ok:#2e9d5b;--okbg:#dff3e6;--bad:#d24b43;--badbg:#fbe3e1;--line:#ddd8cf;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1714;--card:#25211c;--text:#efebe4;--muted:#a39d93;--acc:#e8954a;--ok:#52d08a;--okbg:#1f3a2b;--bad:#ff7d74;--badbg:#3d2321;--line:#3a342c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1714;--card:#25211c;--text:#efebe4;--muted:#a39d93;--acc:#e8954a;--ok:#52d08a;--okbg:#1f3a2b;--bad:#ff7d74;--badbg:#3d2321;--line:#3a342c;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:16px}
+.app{width:100%;max-width:520px}
+.card{background:var(--card);border-radius:16px;padding:20px;border:1px solid var(--line)}
+h1{font-size:22px;margin:0 0 8px}
+h3{font-size:15px;margin:18px 0 0;color:var(--muted)}
+p{margin:6px 0;color:var(--muted);line-height:1.45}
+button{font:inherit;border:0;cursor:pointer;color:var(--text)}
+.var{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);padding:13px 14px;border-radius:12px;margin-top:8px;font-size:16px;font-weight:600}
+.var small{color:var(--muted);font-weight:400;font-size:12px;white-space:nowrap}
+.mix{display:flex;gap:8px;margin-top:8px}
+.mix button{flex:1;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 0;font-weight:600}
+.main{background:var(--acc);color:#fff;font-weight:600;padding:13px;border-radius:12px;width:100%;font-size:16px;margin-top:10px}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:4px}
+.bar i{display:block;height:100%;background:var(--acc);width:100%}
+.tm{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:10px}
+.q{font-size:18px;line-height:1.4;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);padding:12px 14px;border-radius:12px;margin-bottom:8px;font-size:16px;line-height:1.35}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.msg{font-weight:600;margin:4px 0 0;min-height:22px}
+.hide{display:none}
+.big{font-size:44px;font-weight:700;color:var(--acc);text-align:center;margin:4px 0}
+.row{display:flex;gap:10px}.row .main{margin-top:10px}
+.alt{background:var(--bg);color:var(--text);border:1.5px solid var(--line)}
+.img{display:flex;justify-content:center;margin:0 0 12px}.img svg{width:100%;max-width:240px;height:auto}:root{--bg:#efe7d6;--card:#faf5ea;--text:#3b2f22;--muted:#7d6e5a;--acc:#9a6b3a;--line:#d8ccb4;--bn:#e9dcbc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--card:#221c16;--text:#eadfc8;--muted:#a99a80;--acc:#d9a864;--line:#3a3025;--bn:#cbbf9f}}
+:root[data-theme="dark"]{--bg:#17130f;--card:#221c16;--text:#eadfc8;--muted:#a99a80;--acc:#d9a864;--line:#3a3025;--bn:#cbbf9f}
+body{font-family:Georgia,"Times New Roman",serif}
+.card{box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--line)}
+h1{letter-spacing:.5px;text-align:center}
+.bone{display:flex;justify-content:center;margin:0 0 10px}.bone svg{width:150px;height:22px;fill:var(--acc)}
+.bar{height:12px;border-radius:12px}
+.bar i{background:repeating-linear-gradient(90deg,var(--acc) 0 10px,transparent 10px 13px)}
+.img{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:8px}
+.opt,.var{font-family:inherit}
+.cwrap input{width:100%;font:inherit;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);margin:10px 0}
+.cert{border:3px double var(--acc);border-radius:12px;padding:16px 12px;text-align:center;margin:6px 0;background:var(--bg)}
+.cert h2{margin:2px 0;letter-spacing:4px;color:var(--acc);font-size:26px}
+.cert .nm{font-size:24px;font-weight:700;margin:10px 0;word-break:break-word}
+.cert small{color:var(--muted)}
+.cert #cb{margin-bottom:4px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="card" id="s0">
+  <h1>🦴 Ostealogiya viktorinasi</h1>
+  <div class="bone"><svg viewBox="0 0 120 20"><rect x="12" y="6" width="96" height="8" rx="4"/><circle cx="8" cy="5" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="112" cy="5" r="5"/><circle cx="112" cy="15" r="5"/></svg></div>
+  <p>Osteologia · 1-kurs talabalari uchun. Rasmli savollarda qizil halqa bilan belgilangan qismni lotincha nomi bilan toping. Boʻlimni tanlang: har bir savolga 30 soniya, toʻgʻri javob 10 balldan (tez javobda koʻproq) boshlab 5 ballgacha.</p>
+  <div id="secs"></div>
+  <h3>Aralash viktorina (barcha boʻlimlardan)</h3>
+  <div class="mix">
+    <button data-n="10">10 ta</button><button data-n="20">20 ta</button><button data-n="30">30 ta</button><button data-n="50">50 ta</button>
+  </div>
+</div>
+<div class="card hide" id="s1">
+  <div class="top"><span id="pg"></span><span id="sc"></span></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="tm"><span id="lb"></span><span id="tm"></span></div>
+  <div class="img hide" id="im"></div>
+  <p class="q" id="q"></p>
+  <div id="op"></div>
+  <div class="msg" id="ms"></div>
+  <button class="main hide" id="nx">Keyingisi</button>
+</div>
+<div class="card hide" id="s2">
+  <div class="big" id="rs"></div>
+  <p id="rm" style="text-align:center"></p>
+  <p id="rg" style="text-align:center;font-weight:600;color:var(--text)"></p>
+  <div class="cwrap hide" id="cw">
+    <input id="nm" placeholder="Ism va familiyangiz (sertifikat uchun)" maxlength="40" autocomplete="name">
+    <div class="cert">
+      <div class="bone"><svg viewBox="0 0 120 20"><rect x="12" y="6" width="96" height="8" rx="4"/><circle cx="8" cy="5" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="112" cy="5" r="5"/><circle cx="112" cy="15" r="5"/></svg></div>
+      <small>OSTEOLOGIA · OSTEALOGIYA VIKTORINASI</small>
+      <h2>SERTIFIKAT</h2>
+      <small>Ushbu sertifikat egasi</small>
+      <div class="nm" id="cn">Ism va familiyangiz</div>
+      <div id="cb"></div>
+      <div id="cd"></div>
+      <small id="cs"></small>
+    </div>
+    <p style="text-align:center">Sertifikatni saqlash uchun ekran suratini oling.</p>
+  </div>
+  <div class="row">
+    <button class="main" id="again">Qayta</button>
+    <button class="main alt" id="menu">Menyu</button>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+function sv(b){return '<svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg" stroke="var(--text)" stroke-width="1.5">'+b+'</svg>'}
+function ring(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="var(--bad)" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="2.5" fill="var(--bad)" stroke="none"/>'}
+var IMG={};
+var BASE={
+bone:'<polygon points="78,45 122,45 116,64 84,64" fill="var(--acc)" fill-opacity=".35"/><polygon points="84,110 116,110 122,128 78,128" fill="var(--acc)" fill-opacity=".35"/><rect x="84" y="64" width="32" height="46" fill="var(--bn)"/><rect x="93" y="70" width="14" height="34" fill="var(--card)"/><ellipse cx="100" cy="28" rx="42" ry="20" fill="var(--bn)"/><ellipse cx="100" cy="144" rx="42" ry="20" fill="var(--bn)"/>',
+vert:'<circle cx="100" cy="78" r="30" fill="var(--bn)"/><ellipse cx="100" cy="122" rx="38" ry="26" fill="var(--bn)"/><polygon points="91,52 100,10 109,52" fill="var(--bn)"/><ellipse cx="46" cy="80" rx="24" ry="8" fill="var(--bn)"/><ellipse cx="154" cy="80" rx="24" ry="8" fill="var(--bn)"/><circle cx="100" cy="78" r="17" fill="var(--card)"/>',
+stern:'<rect x="80" y="8" width="40" height="36" rx="10" fill="var(--bn)"/><rect x="86" y="46" width="28" height="78" rx="4" fill="var(--bn)"/><polygon points="92,126 108,126 100,158" fill="var(--bn)"/>',
+skull:'<ellipse cx="108" cy="76" rx="62" ry="52" fill="var(--bn)"/><path d="M80 28 Q92 70 82 108 M138 34 Q126 72 138 108 M86 98 Q110 72 132 98" fill="none"/><path d="M52 80 L42 110 L58 128 L86 128 L92 106 Z" fill="var(--bn)"/><path d="M52 128 L64 158 L112 158 L120 126 L90 130 Z" fill="var(--acc)" fill-opacity=".4"/>',
+scap:'<polygon points="60,28 130,30 118,148 90,158" fill="var(--bn)"/><line x1="60" y1="56" x2="148" y2="44" stroke-width="5"/><ellipse cx="158" cy="42" rx="15" ry="8" fill="var(--bn)"/><path d="M122 72 Q144 74 148 92" fill="none" stroke-width="5"/><ellipse cx="124" cy="116" rx="9" ry="14" fill="var(--card)"/>',
+fem:'<rect x="86" y="52" width="28" height="74" fill="var(--bn)"/><polygon points="78,34 96,50 90,66 70,54" fill="var(--bn)"/><circle cx="60" cy="38" r="20" fill="var(--bn)"/><ellipse cx="116" cy="46" rx="17" ry="14" fill="var(--bn)"/><ellipse cx="78" cy="142" rx="22" ry="17" fill="var(--bn)"/><ellipse cx="122" cy="142" rx="22" ry="17" fill="var(--bn)"/>',
+joint:'<rect x="70" y="8" width="60" height="57" rx="14" fill="var(--bn)"/><rect x="70" y="105" width="60" height="57" rx="14" fill="var(--bn)"/><rect x="70" y="63" width="60" height="9" fill="var(--ok)"/><rect x="70" y="98" width="60" height="9" fill="var(--ok)"/><rect x="60" y="50" width="9" height="70" fill="var(--acc)"/><rect x="131" y="50" width="9" height="70" fill="var(--acc)"/>'
+};
+function P(n,x,y,r){var k=n+x+"_"+y;IMG[k]=sv(BASE[n]+ring(x,y,r));return k}
+var S=[
+["Suyaklar haqida umumiy maʼlumot","🧪",[
+["Suyak boʻyiga oʻsishi tugagach, epifizar togʻay oʻrnida nima qoladi?","Suyaklanib, epifizar chiziq qoladi","Qizil ilik","Boʻgʻim togʻayi","Suyak usti pardasi"],
+["Suyakning elastikligi va mustahkamligi nimaga bogʻliq?","Elastiklik — ossein, mustahkamlik — mineral tuzlar","Elastiklik — mineral tuzlar, mustahkamlik — ossein","Ikkalasi ham faqat suvga","Ikkalasi ham faqat iliklarga"],
+["Keksalarda suyaklar moʻrt boʻlib qolishining asosiy sababi?","Organik moddalar kamayib, noorganik nisbatan ortadi","Organik moddalar koʻpayadi","Suv miqdori ortadi","Sariq ilik kamayadi"],
+["Naysimon suyakning metafizi nima?","Epifiz va diafiz oraligʻidagi oʻsish zonasi","Ilik boʻshligʻi","Suyak usti pardasi","Boʻgʻim yuzasi"],
+["Gʻovak modda (substantia spongiosa) koʻproq qayerda joylashgan?","Epifizlarda va kalta suyaklarda","Diafiz devorida","Faqat kallada","Boʻgʻim kapsulasida"],
+["Suyak usti pardasining (periosteum) asosiy vazifasi?","Suyakni eniga oʻstirish va oziqlantirish","Qon hosil qilish","Togʻay hosil qilish","Sinovial suyuqlik ishlab chiqarish"],
+["Naysimon suyak sxemasi: halqa bilan belgilangan qismning lotincha nomi?","Epiphysis","Metaphysis","Diaphysis","Cavitas medullaris",P("bone",100,28,14)],
+["Naysimon suyak sxemasi: halqa bilan belgilangan oʻsish zonasi lotincha qanday?","Metaphysis","Epiphysis","Diaphysis","Periosteum",P("bone",100,54,11)],
+["Naysimon suyak sxemasi: halqa ichidagi boʻshliq lotincha qanday?","Cavitas medullaris","Substantia compacta","Periosteum","Cartilago epiphysialis",P("bone",100,87,8)]]],
+["Umurtqa pogʻonasi","🧍",[
+["Atlantning boshqa umurtqalardan asosiy farqi nimada?","Tanasi yoʻq, oldingi va orqa yoylardan iborat","Tanasi eng massiv","Tishsimon oʻsigʻi bor","Dumgʻazaga birikadi"],
+["Atlant qaysi suyaklar bilan boʻgʻimlashadi?","Ensa suyagi kondillari va epistrofey","Toʻsh va qovurgʻa","Dumgʻaza va koksiks","Pastki jag va chakka"],
+["Koʻkrak umurtqalarining oʻziga xos belgisi qaysi?","Tanasida qovurgʻa bilan boʻgʻimlashuvchi chuqurchalar bor","Koʻndalang oʻsigʻida teshik bor","Tanasi eng kichik","Qirrali oʻsigʻi yoʻq"],
+["Foramen transversarium qaysi umurtqalarga xos?","Boʻyin umurtqalari","Koʻkrak umurtqalari","Bel umurtqalari","Dumgʻaza"],
+["Umurtqa pogʻonasining fiziologik egriliklari nima uchun kerak?","Zarbni yumshatish va tik turish muvozanati uchun","Qon hosil qilish uchun","Orqa miyani hosil qilish uchun","Nafasni kuchaytirish uchun"],
+["Umurtqa (yuqoridan koʻrinishi): halqa bilan belgilangan qismning lotincha nomi?","Corpus vertebrae","Arcus vertebrae","Processus transversus","Foramen vertebrale",P("vert",100,128,12)],
+["Umurtqa (yuqoridan koʻrinishi): halqa ichidagi teshik lotincha qanday?","Foramen vertebrale","Corpus vertebrae","Processus spinosus","Processus transversus",P("vert",100,78,10)],
+["Umurtqa (yuqoridan koʻrinishi): orqaga yoʻnalgan oʻsiq lotincha qanday?","Processus spinosus","Processus transversus","Arcus vertebrae","Corpus vertebrae",P("vert",100,26,10)],
+["Umurtqa (yuqoridan koʻrinishi): yon tomonga yoʻnalgan oʻsiq lotincha qanday?","Processus transversus","Processus spinosus","Foramen vertebrale","Arcus vertebrae",P("vert",44,80,10)]]],
+["Qovurgʻalar va toʻsh","🫁",[
+["Qovurgʻa umurtqa tanasidagi qaysi chuqurcha bilan boʻgʻimlashadi?","Fovea costalis","Foramen transversarium","Canalis vertebralis","Fossa glenoidalis"],
+["Qovurgʻaning orqa uchi umurtqa bilan qaysi qismi orqali boʻgʻimlashadi?","Boshi (caput costae) orqali","Togʻay qismi orqali","Xanjarsimon oʻsiq orqali","Dastasi orqali"],
+["Koʻkrak qafasi nafas olishda qanday ishtirok etadi?","Harakatchan karkas sifatida hajmini oʻzgartiradi","Qattiq, harakatsiz qobiq","Nafas olishda ishtirok etmaydi","Faqat gaz almashinuvini bajaradi"],
+["Nima uchun toʻsh suyagidan punksiya olinadi?","Qizil ilik (qon yaratuvchi) joylashgan","Sariq ilik koʻp","Ilik umuman yoʻq","Faqat togʻay bor"],
+["Toʻsh suyagi: halqa bilan belgilangan qismning lotincha nomi?","Manubrium sterni","Corpus sterni","Processus xiphoideus","Incisura jugularis",P("stern",100,26,14)],
+["Toʻsh suyagi: halqa bilan belgilangan uzun qism lotincha qanday?","Corpus sterni","Manubrium sterni","Processus xiphoideus","Angulus sterni",P("stern",100,86,14)],
+["Toʻsh suyagi: halqa bilan belgilangan pastki oʻsiq lotincha qanday?","Processus xiphoideus","Manubrium sterni","Corpus sterni","Incisura jugularis",P("stern",100,138,10)]]],
+["Kalla suyaklari","💀",[
+["Orqa miya bosh miya bilan qaysi teshik orqali tutashadi?","Foramen magnum (ensa suyagi)","Foramen ovale","Canalis opticus","Foramen mentale"],
+["Gipofiz qaysi chuqurchada joylashgan?","Sella turcica (ponasimon suyak)","Fossa mandibularis (chakka)","Fossa glenoidalis (kurak)","Fovea costalis (umurtqa)"],
+["Burun boʻshligʻi tomi va koʻz kosasi devori hosil boʻlishida qaysi suyak ishtirok etadi?","Gʻalvirsimon suyak (os ethmoidale)","Tepa suyagi","Ensa suyagi","Pastki jag"],
+["Chakka suyagining qoyasimon qismida (pars petrosa) nima joylashgan?","Eshitish va muvozanat organi","Gipofiz","Koʻz olmasi","Til"],
+["Pastki jag kalla bilan qaysi birikma orqali bogʻlanadi?","Chakka-pastki jag boʻgʻimi (articulatio temporomandibularis)","Chok (sutura)","Simfiz","Sinxondroz"],
+["Kalla (yon koʻrinish): halqa bilan belgilangan suyakning lotincha nomi?","Os frontale","Os parietale","Os occipitale","Os temporale",P("skull",64,58,12)],
+["Kalla (yon koʻrinish): halqa bilan belgilangan tepa suyagi lotincha qanday?","Os parietale","Os frontale","Os sphenoidale","Os temporale",P("skull",108,42,12)],
+["Kalla (yon koʻrinish): halqa bilan belgilangan ensa suyagi lotincha qanday?","Os occipitale","Os frontale","Os parietale","Os sphenoidale",P("skull",154,80,11)],
+["Kalla (yon koʻrinish): halqa bilan belgilangan chakka suyagi lotincha qanday?","Os temporale","Os parietale","Os zygomaticum","Os occipitale",P("skull",108,100,9)],
+["Kalla (yon koʻrinish): halqa bilan belgilangan harakatchan suyak lotincha qanday?","Mandibula","Maxilla","Os zygomaticum","Os nasale",P("skull",88,146,11)]]],
+["Yuqori oyoq-qoʻl suyaklari","💪",[
+["Umrov suyagi qaysi suyaklar bilan boʻgʻimlashadi?","Toʻsh va kurak (akromion)","Yelka va tirsak","Nay va tirsak","Kurak va qovurgʻa"],
+["Yelka suyagi boshchasi kurakning qaysi chuqurchasiga kiradi?","Fossa glenoidalis (kurak)","Acetabulum (chanoq)","Fossa olecrani (yelka)","Fossa mandibularis (chakka)"],
+["Pronatsiya va supinatsiya harakatlari bilakning qaysi suyaklari orasida kechadi?","Nay va tirsak suyagi","Yelka va kurak","Kaft va barmoq","Umrov va toʻsh"],
+["Kaft usti suyaklari qanday joylashgan?","Proksimal va distal qatorda","Bir qatorda","Tartibsiz","Faqat distal qatorda"],
+["Kurak: halqa bilan belgilangan oʻsiqning lotincha nomi?","Acromion","Processus coracoideus","Spina scapulae","Angulus inferior",P("scap",158,42,12)],
+["Kurak: halqa bilan belgilangan qirra lotincha qanday?","Spina scapulae","Acromion","Fossa subscapularis","Angulus inferior",P("scap",96,50,9)],
+["Kurak: halqa bilan belgilangan qarigʻaysimon oʻsiq lotincha qanday?","Processus coracoideus","Acromion","Spina scapulae","Angulus inferior",P("scap",146,86,9)],
+["Kurak: halqa bilan belgilangan boʻgʻim chuqurchasi lotincha qanday?","Cavitas glenoidalis","Acromion","Processus coracoideus","Spina scapulae",P("scap",124,116,12)]]],
+["Pastki oyoq-qoʻl suyaklari","🦵",[
+["Son suyagi boshchasi chanoqning qaysi chuqurchasiga kiradi?","Vertlug chuqurchasi (acetabulum)","Fossa glenoidalis","Fossa olecrani","Foramen obturatum"],
+["Tizza boʻgʻimini qaysi suyaklar hosil qiladi?","Son, katta boldir va tizza qopqogʻi","Son, kichik boldir va tovon","Chanoq va son","Katta va kichik boldir va panja usti"],
+["Kichik boldir (fibula) qaysi boʻgʻim hosil boʻlishida ishtirok etadi?","Toʻpiq (boldir-panja) boʻgʻimi; tizza boʻgʻimiga kirmaydi","Tizza boʻgʻimining asosiy qismi","Son boʻgʻimi","Kaft boʻgʻimi"],
+["Panja gumbazining (arcus pedis) vazifasi nima?","Yurganda zarbni yumshatish va tayanchni taʼminlash","Qon hosil qilish","Sinovial suyuqlik ishlab chiqarish","Suyakni boʻyiga oʻstirish"],
+["Son suyagi: halqa bilan belgilangan qismning lotincha nomi?","Caput femoris","Collum femoris","Trochanter major","Condylus medialis",P("fem",60,38,14)],
+["Son suyagi: halqa bilan belgilangan qism (boshcha va tana oraligʻi) lotincha qanday?","Collum femoris","Caput femoris","Trochanter major","Epicondylus lateralis",P("fem",82,50,8)],
+["Son suyagi: halqa bilan belgilangan katta sanchqi lotincha qanday?","Trochanter major","Caput femoris","Collum femoris","Condylus lateralis",P("fem",118,46,12)],
+["Son suyagi: halqa bilan belgilangan pastki ichki oʻsiq lotincha qanday?","Condylus medialis","Condylus lateralis","Trochanter major","Caput femoris",P("fem",78,146,13)]]],
+["Suyak birikmalari va boʻgʻimlar","⚙️",[
+["Sinovial suyuqlikning vazifasi nima?","Boʻgʻim yuzalarini moylash va oziqlantirish","Qon hosil qilish","Suyakni qattiqlashtirish","Boʻgʻimni biriktirish"],
+["Eng erkin, koʻp oʻqli harakatni qaysi boʻgʻim shakli taʼminlaydi?","Shar shaklidagi (articulatio spheroidea)","Blok shaklidagi (ginglymus)","Silindrsimon (trochoidea)","Yassi (articulatio plana)"],
+["Tirsak boʻgʻimida bukish va yozish harakati qaysi shaklga mos?","Blok shaklidagi (ginglymus)","Shar shaklidagi","Yassi","Egar shaklidagi"],
+["Boʻgʻim ichi boylamlari va menisklar qaysi boʻgʻimga xos?","Tizza boʻgʻimi","Yelka boʻgʻimi","Barmoq falanga boʻgʻimi","Tirsak boʻgʻimi"],
+["Boʻgʻim sxemasi: halqa bilan belgilangan qatlamning lotincha nomi?","Cartilago articularis","Cavitas articularis","Capsula articularis","Periosteum",P("joint",100,67,8)],
+["Boʻgʻim sxemasi: halqa bilan belgilangan boʻshliq lotincha qanday?","Cavitas articularis","Cartilago articularis","Capsula articularis","Epiphysis",P("joint",100,85,9)],
+["Boʻgʻim sxemasi: halqa bilan belgilangan oʻrovchi qatlam lotincha qanday?","Capsula articularis","Cartilago articularis","Cavitas articularis","Periosteum",P("joint",64,86,8)]]]
+];
+var ALL=[],seen0={};S.forEach(function(s){s[2].forEach(function(x){var k=x[0]+"|"+x[1];if(!seen0[k]){seen0[k]=1;ALL.push(x)}})});
+var LIM=30,PTS=10,B={};
+try{B=JSON.parse(localStorage.getItem("ost-best")||"{}")}catch(e){B={}}
+var $=function(i){return document.getElementById(i)};
+var L,i,score,n,t0,tick,done,key,last;
+function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
+function show(k){["s0","s1","s2"].forEach(function(s,j){$(s).classList.toggle("hide",j!==k)})}
+function home(){
+  var h=$("secs");h.innerHTML="";
+  S.forEach(function(s,k){
+    var b=document.createElement("button");b.className="var";
+    var bs=B["s"+k];
+    b.innerHTML="<span>"+s[1]+" "+s[0]+"</span><small>"+s[2].length+" savol"+(bs!=null?" · "+bs+"%":"")+"</small>";
+    b.onclick=function(){start(s[2],"s"+k,s[0])};h.appendChild(b);
+  });
+  show(0);
+}
+function start(list,k,label,c){
+  last=[list,k,label,c];key=k;
+  var sn={};L=sh(list).filter(function(x){var k=x[0]+"|"+x[1];return sn[k]?0:(sn[k]=1)});if(c)L=L.slice(0,c);
+  n=L.length;i=0;score=0;$("lb").textContent=label;show(1);render();
+}
+function render(){
+  var q=L[i];done=false;
+  $("pg").textContent="Savol "+(i+1)+" / "+n;
+  $("sc").textContent="Ball: "+score;
+  $("q").textContent=q[0];var im=$("im");if(q[5]){im.innerHTML=IMG[q[5]];im.classList.remove("hide")}else{im.classList.add("hide")}
+  $("ms").textContent="";
+  $("nx").classList.add("hide");
+  $("nx").textContent=i===n-1?"Natijani koʻrish":"Keyingisi";
+  var box=$("op");box.innerHTML="";
+  sh(q.slice(1,5)).forEach(function(o){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){pick(b,o===q[1])};box.appendChild(b);
+  });
+  t0=Date.now();clearInterval(tick);
+  tick=setInterval(upd,100);upd();
+}
+function upd(){
+  var e=(Date.now()-t0)/1000,r=Math.max(0,LIM-e);
+  $("pb").style.width=(r/LIM*100)+"%";
+  $("tm").textContent="⏱ "+Math.ceil(r)+" s";
+  if(r<=0&&!done){fin(null,false,"Vaqt tugadi! 0 ball",0)}
+}
+function pick(b,ok){
+  if(done)return;
+  var e=(Date.now()-t0)/1000,p=ok?Math.max(5,Math.round(PTS-e/LIM*5)):0;
+  fin(b,ok,ok?"Toʻgʻri! +"+p+" ball":"Notoʻgʻri. 0 ball",p);
+}
+function fin(b,ok,msg,p){
+  done=true;clearInterval(tick);
+  var c=L[i][1];
+  [].forEach.call($("op").children,function(e){
+    if(e.textContent===c)e.classList.add("ok");
+    e.disabled=true;
+  });
+  if(b&&!ok)b.classList.add("bad");
+  score+=p;
+  $("sc").textContent="Ball: "+score;
+  $("ms").textContent=msg;$("ms").style.color=ok?"var(--ok)":"var(--bad)";
+  $("nx").classList.remove("hide");
+}
+function result(){
+  var max=n*PTS,pc=Math.round(score/max*100),g=Math.round(score/max*100)/10;
+  show(2);
+  $("rs").textContent=score+" / "+max;
+  $("rm").textContent="Foiz: "+pc+"%";
+  $("rg").textContent="Baho (10 ballik tizimda): "+g+" / 10";
+  var ok=pc>=60;$("cw").classList.toggle("hide",!ok);
+  if(ok){
+    var nmi=$("nm");try{nmi.value=nmi.value||localStorage.getItem("ost-name")||""}catch(e){}
+    var d=new Date(),f=function(x){return(x<10?"0":"")+x};
+    $("cb").textContent=last[2]+" boʻyicha viktorinani muvaffaqiyatli yakunladi";
+    $("cd").textContent="Ball: "+score+" / "+max+" · Baho: "+g+" / 10 · "+(pc>=85?"Aʼlo":pc>=70?"Yaxshi":"Qoniqarli")+" daraja";
+    $("cs").textContent=f(d.getDate())+"."+f(d.getMonth()+1)+"."+d.getFullYear();
+    nmUp();
+  }else{$("rm").textContent+=" · Sertifikat uchun kamida 60% kerak, yana urinib koʻring!"}
+  if(B[key]==null||pc>B[key]){B[key]=pc;try{localStorage.setItem("ost-best",JSON.stringify(B))}catch(e){}}
+}
+document.querySelectorAll(".mix button").forEach(function(b){
+  b.onclick=function(){var c=+b.dataset.n;start(ALL,"m"+c,"Aralash viktorina",c)};
+});
+$("nx").onclick=function(){i++;if(i>=n)result();else render()};
+$("again").onclick=function(){start(last[0],last[1],last[2],last[3])};
+function nmUp(){var v=$("nm").value.trim();$("cn").textContent=v||"Ism va familiyangiz";try{localStorage.setItem("ost-name",v)}catch(e){}}
+$("nm").oninput=nmUp;
+$("menu").onclick=home;
+home();
+})();
+</script>
+</body>
+</html>
