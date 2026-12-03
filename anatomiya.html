@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anatomiya viktorinasi</title>
+<style>
+:root{--bg:#f5f3ee;--card:#fff;--text:#262420;--muted:#74706a;--acc:#b5651d;--ok:#2e9d5b;--okbg:#dff3e6;--bad:#d24b43;--badbg:#fbe3e1;--line:#ddd8cf;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1714;--card:#25211c;--text:#efebe4;--muted:#a39d93;--acc:#e8954a;--ok:#52d08a;--okbg:#1f3a2b;--bad:#ff7d74;--badbg:#3d2321;--line:#3a342c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1714;--card:#25211c;--text:#efebe4;--muted:#a39d93;--acc:#e8954a;--ok:#52d08a;--okbg:#1f3a2b;--bad:#ff7d74;--badbg:#3d2321;--line:#3a342c;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:16px}
+.app{width:100%;max-width:520px}
+.card{background:var(--card);border-radius:16px;padding:20px;border:1px solid var(--line)}
+h1{font-size:22px;margin:0 0 8px}
+h3{font-size:15px;margin:18px 0 0;color:var(--muted)}
+p{margin:6px 0;color:var(--muted);line-height:1.45}
+button{font:inherit;border:0;cursor:pointer;color:var(--text)}
+.var{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);padding:13px 14px;border-radius:12px;margin-top:8px;font-size:16px;font-weight:600}
+.var small{color:var(--muted);font-weight:400;font-size:12px;white-space:nowrap}
+.mix{display:flex;gap:8px;margin-top:8px}
+.mix button{flex:1;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 0;font-weight:600}
+.main{background:var(--acc);color:#fff;font-weight:600;padding:13px;border-radius:12px;width:100%;font-size:16px;margin-top:10px}
+.top{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:4px}
+.bar i{display:block;height:100%;background:var(--acc);width:100%}
+.tm{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:10px}
+.q{font-size:18px;line-height:1.4;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);padding:12px 14px;border-radius:12px;margin-bottom:8px;font-size:16px;line-height:1.35}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.msg{font-weight:600;margin:4px 0 0;min-height:22px}
+.hide{display:none!important}
+.big{font-size:44px;font-weight:700;color:var(--acc);text-align:center;margin:4px 0}
+.row{display:flex;gap:10px}.row .main{margin-top:10px}
+.alt{background:var(--bg);color:var(--text);border:1.5px solid var(--line)}
+.img{display:flex;justify-content:center;margin:0 0 12px}.img svg{width:100%;max-width:240px;height:auto}:root{--bg:#efe7d6;--card:#faf5ea;--text:#3b2f22;--muted:#7d6e5a;--acc:#9a6b3a;--line:#d8ccb4;--bn:#e9dcbc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--card:#221c16;--text:#eadfc8;--muted:#a99a80;--acc:#d9a864;--line:#3a3025;--bn:#cbbf9f}}
+:root[data-theme="dark"]{--bg:#17130f;--card:#221c16;--text:#eadfc8;--muted:#a99a80;--acc:#d9a864;--line:#3a3025;--bn:#cbbf9f}
+body{font-family:Georgia,"Times New Roman",serif}
+.card{box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--line)}
+h1{letter-spacing:.5px;text-align:center}
+.bone{display:flex;justify-content:center;margin:0 0 10px}.bone svg{width:150px;height:22px;fill:var(--acc)}
+.bar{height:12px;border-radius:12px}
+.bar i{background:repeating-linear-gradient(90deg,var(--acc) 0 10px,transparent 10px 13px)}
+.img{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:8px}
+.opt,.var{font-family:inherit}
+.cwrap input{width:100%;font:inherit;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);margin:10px 0}
+.cert{border:3px double var(--acc);border-radius:12px;padding:16px 12px;text-align:center;margin:6px 0;background:var(--bg)}
+.cert h2{margin:2px 0;letter-spacing:4px;color:var(--acc);font-size:26px}
+.cert .nm{font-size:24px;font-weight:700;margin:10px 0;word-break:break-word}
+.cert small{color:var(--muted)}
+.cert #cb{margin-bottom:4px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="card" id="s0">
+  <h1 id="tt">🩻 Anatomiya viktorinasi</h1>
+  <div class="bone"><svg viewBox="0 0 120 20"><rect x="12" y="6" width="96" height="8" rx="4"/><circle cx="8" cy="5" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="112" cy="5" r="5"/><circle cx="112" cy="15" r="5"/></svg></div>
+  <p id="in">Anatomiya · 1-kurs talabalari uchun. Avval yoʻnalishni tanlang (suyak, boʻgʻim, muskul, qon tomir, nerv, ichki organ), keyin boʻlimni. Rasmli savollarda qizil halqa bilan belgilangan qismni lotincha nomi bilan toping. Har bir savolga 30 soniya, toʻgʻri javob 10 balldan (tez javobda koʻproq) boshlab 5 ballgacha.</p>
+  <button class="main alt hide" id="bk" style="margin:0 0 4px">← Yoʻnalishlarga qaytish</button>
+  <div id="secs"></div>
+  <h3 id="mh">Aralash viktorina</h3>
+  <div class="mix">
+    <button data-n="10">10 ta</button><button data-n="20">20 ta</button><button data-n="30">30 ta</button><button data-n="50">50 ta</button>
+  </div>
+</div>
+<div class="card hide" id="s1">
+  <div class="top"><span id="pg"></span><span id="sc"></span></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="tm"><span id="lb"></span><span id="tm"></span></div>
+  <div class="img hide" id="im"></div>
+  <p class="q" id="q"></p>
+  <div id="op"></div>
+  <div class="msg" id="ms"></div>
+  <button class="main hide" id="nx">Keyingisi</button>
+</div>
+<div class="card hide" id="s2">
+  <div class="big" id="rs"></div>
+  <p id="rm" style="text-align:center"></p>
+  <p id="rg" style="text-align:center;font-weight:600;color:var(--text)"></p>
+  <div class="cwrap hide" id="cw">
+    <input id="nm" placeholder="Ism va familiyangiz (sertifikat uchun)" maxlength="40" autocomplete="name">
+    <div class="cert">
+      <div class="bone"><svg viewBox="0 0 120 20"><rect x="12" y="6" width="96" height="8" rx="4"/><circle cx="8" cy="5" r="5"/><circle cx="8" cy="15" r="5"/><circle cx="112" cy="5" r="5"/><circle cx="112" cy="15" r="5"/></svg></div>
+      <small>ANATOMIYA VIKTORINASI</small>
+      <h2>SERTIFIKAT</h2>
+      <small>Ushbu sertifikat egasi</small>
+      <div class="nm" id="cn">Ism va familiyangiz</div>
+      <div id="cb"></div>
+      <div id="cd"></div>
+      <small id="cs"></small>
+    </div>
+    <p style="text-align:center">Sertifikatni saqlash uchun ekran suratini oling.</p>
+  </div>
+  <div class="row">
+    <button class="main" id="again">Qayta</button>
+    <button class="main alt" id="menu">Menyu</button>
+  </div>
+</div>
+</div>
+<script>
+(function(){
+function sv(b){return '<svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg" stroke="var(--text)" stroke-width="1.5">'+b+'</svg>'}
+function ring(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="var(--bad)" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="2.5" fill="var(--bad)" stroke="none"/>'}
+var IMG={};
+var BASE={
+bone:'<polygon points="78,45 122,45 116,64 84,64" fill="var(--acc)" fill-opacity=".35"/><polygon points="84,110 116,110 122,128 78,128" fill="var(--acc)" fill-opacity=".35"/><rect x="84" y="64" width="32" height="46" fill="var(--bn)"/><rect x="93" y="70" width="14" height="34" fill="var(--card)"/><ellipse cx="100" cy="28" rx="42" ry="20" fill="var(--bn)"/><ellipse cx="100" cy="144" rx="42" ry="20" fill="var(--bn)"/>',
+vert:'<circle cx="100" cy="78" r="30" fill="var(--bn)"/><ellipse cx="100" cy="122" rx="38" ry="26" fill="var(--bn)"/><polygon points="91,52 100,10 109,52" fill="var(--bn)"/><ellipse cx="46" cy="80" rx="24" ry="8" fill="var(--bn)"/><ellipse cx="154" cy="80" rx="24" ry="8" fill="var(--bn)"/><circle cx="100" cy="78" r="17" fill="var(--card)"/>',
+stern:'<rect x="80" y="8" width="40" height="36" rx="10" fill="var(--bn)"/><rect x="86" y="46" width="28" height="78" rx="4" fill="var(--bn)"/><polygon points="92,126 108,126 100,158" fill="var(--bn)"/>',
+skull:'<ellipse cx="108" cy="76" rx="62" ry="52" fill="var(--bn)"/><path d="M80 28 Q92 70 82 108 M138 34 Q126 72 138 108 M86 98 Q110 72 132 98" fill="none"/><path d="M52 80 L42 110 L58 128 L86 128 L92 106 Z" fill="var(--bn)"/><path d="M52 128 L64 158 L112 158 L120 126 L90 130 Z" fill="var(--acc)" fill-opacity=".4"/>',
+scap:'<polygon points="60,28 130,30 118,148 90,158" fill="var(--bn)"/><line x1="60" y1="56" x2="148" y2="44" stroke-width="5"/><ellipse cx="158" cy="42" rx="15" ry="8" fill="var(--bn)"/><path d="M122 72 Q144 74 148 92" fill="none" stroke-width="5"/><ellipse cx="124" cy="116" rx="9" ry="14" fill="var(--card)"/>',
+fem:'<rect x="86" y="52" width="28" height="74" fill="var(--bn)"/><polygon points="78,34 96,50 90,66 70,54" fill="var(--bn)"/><circle cx="60" cy="38" r="20" fill="var(--bn)"/><ellipse cx="116" cy="46" rx="17" ry="14" fill="var(--bn)"/><ellipse cx="78" cy="142" rx="22" ry="17" fill="var(--bn)"/><ellipse cx="122" cy="142" rx="22" ry="17" fill="var(--bn)"/>',
+joint:'<rect x="70" y="8" width="60" height="57" rx="14" fill="var(--bn)"/><rect x="70" y="105" width="60" height="57" rx="14" fill="var(--bn)"/><rect x="70" y="63" width="60" height="9" fill="var(--ok)"/><rect x="70" y="98" width="60" height="9" fill="var(--ok)"/><rect x="60" y="50" width="9" height="70" fill="var(--acc)"/><rect x="131" y="50" width="9" height="70" fill="var(--acc)"/>'
+};
+function P(n,x,y,r){var k=n+x+"_"+y;IMG[k]=sv(BASE[n]+ring(x,y,r));return k}
+var OST=[
+["Suyaklar haqida umumiy maʼlumot","🧪",[
+["Suyak boʻyiga oʻsishi tugagach, epifizar togʻay oʻrnida nima qoladi?","Suyaklanib, epifizar chiziq qoladi","Qizil ilik","Boʻgʻim togʻayi","Suyak usti pardasi"],
+["Suyakning elastikligi va mustahkamligi nimaga bogʻliq?","Elastiklik — ossein, mustahkamlik — mineral tuzlar","Elastiklik — mineral tuzlar, mustahkamlik — ossein","Ikkalasi ham faqat suvga","Ikkalasi ham faqat iliklarga"],
+["Keksalarda suyaklar moʻrt boʻlib qolishining asosiy sababi?","Organik moddalar kamayib, noorganik nisbatan ortadi","Organik moddalar koʻpayadi","Suv miqdori ortadi","Sariq ilik kamayadi"],
+["Naysimon suyakning metafizi nima?","Epifiz va diafiz oraligʻidagi oʻsish zonasi","Ilik boʻshligʻi","Suyak usti pardasi","Boʻgʻim yuzasi"],
+["Gʻovak modda (substantia spongiosa) koʻproq qayerda joylashgan?","Epifizlarda va kalta suyaklarda","Diafiz devorida","Faqat kallada","Boʻgʻim kapsulasida"],
+["Suyak usti pardasining (periosteum) asosiy vazifasi?","Suyakni eniga oʻstirish va oziqlantirish","Qon hosil qilish","Togʻay hosil qilish","Sinovial suyuqlik ishlab chiqarish"],
+["Naysimon suyak sxemasi: halqa bilan belgilangan qismning lotincha nomi?","Epiphysis","Metaphysis","Diaphysis","Cavitas medullaris",P("bone",100,28,14)],
+["Naysimon suyak sxemasi: halqa bilan belgilangan oʻsish zonasi lotincha qanday?","Metaphysis","Epiphysis","Diaphysis","Periosteum",P("bone",100,54,11)],
+["Naysimon suyak sxemasi: halqa ichidagi boʻshliq lotincha qanday?","Cavitas medullaris","Substantia compacta","Periosteum","Cartilago epiphysialis",P("bone",100,87,8)]]],
+["Umurtqa pogʻonasi","🧍",[
+["Atlantning boshqa umurtqalardan asosiy farqi nimada?","Tanasi yoʻq, oldingi va orqa yoylardan iborat","Tanasi eng massiv","Tishsimon oʻsigʻi bor","Dumgʻazaga birikadi"],
+["Atlant qaysi suyaklar bilan boʻgʻimlashadi?","Ensa suyagi kondillari va epistrofey","Toʻsh va qovurgʻa","Dumgʻaza va koksiks","Pastki jag va chakka"],
+["Koʻkrak umurtqalarining oʻziga xos belgisi qaysi?","Tanasida qovurgʻa bilan boʻgʻimlashuvchi chuqurchalar bor","Koʻndalang oʻsigʻida teshik bor","Tanasi eng kichik","Qirrali oʻsigʻi yoʻq"],
+["Foramen transversarium qaysi umurtqalarga xos?","Boʻyin umurtqalari","Koʻkrak umurtqalari","Bel umurtqalari","Dumgʻaza"],
+["Umurtqa pogʻonasining fiziologik egriliklari nima uchun kerak?","Zarbni yumshatish va tik turish muvozanati uchun","Qon hosil qilish uchun","Orqa miyani hosil qilish uchun","Nafasni kuchaytirish uchun"],
+["Umurtqa (yuqoridan koʻrinishi): halqa bilan belgilangan qismning lotincha nomi?","Corpus vertebrae","Arcus vertebrae","Processus transversus","Foramen vertebrale",P("vert",100,128,12)],
+["Umurtqa (yuqoridan koʻrinishi): halqa ichidagi teshik lotincha qanday?","Foramen vertebrale","Corpus vertebrae","Processus spinosus","Processus transversus",P("vert",100,78,10)],
+["Umurtqa (yuqoridan koʻrinishi): orqaga yoʻnalgan oʻsiq lotincha qanday?","Processus spinosus","Processus transversus","Arcus vertebrae","Corpus vertebrae",P("vert",100,26,10)],
+["Umurtqa (yuqoridan koʻrinishi): yon tomonga yoʻnalgan oʻsiq lotincha qanday?","Processus transversus","Processus spinosus","Foramen vertebrale","Arcus vertebrae",P("vert",44,80,10)]]],
+["Qovurgʻalar va toʻsh","🫁",[
+["Qovurgʻa umurtqa tanasidagi qaysi chuqurcha bilan boʻgʻimlashadi?","Fovea costalis","Foramen transversarium","Canalis vertebralis","Fossa glenoidalis"],
+["Qovurgʻaning orqa uchi umurtqa bilan qaysi qismi orqali boʻgʻimlashadi?","Boshi (caput costae) orqali","Togʻay qismi orqali","Xanjarsimon oʻsiq orqali","Dastasi orqali"],
+["Koʻkrak qafasi nafas olishda qanday ishtirok etadi?","Harakatchan karkas sifatida hajmini oʻzgartiradi","Qattiq, harakatsiz qobiq","Nafas olishda ishtirok etmaydi","Faqat gaz almashinuvini bajaradi"],
+["Nima uchun toʻsh suyagidan punksiya olinadi?","Qizil ilik (qon yaratuvchi) joylashgan","Sariq ilik koʻp","Ilik umuman yoʻq","Faqat togʻay bor"],
+["Toʻsh suyagi: halqa bilan belgilangan qismning lotincha nomi?","Manubrium sterni","Corpus sterni","Processus xiphoideus","Incisura jugularis",P("stern",100,26,14)],
+["Toʻsh suyagi: halqa bilan belgilangan uzun qism lotincha qanday?","Corpus sterni","Manubrium sterni","Processus xiphoideus","Angulus sterni",P("stern",100,86,14)],
+["Toʻsh suyagi: halqa bilan belgilangan pastki oʻsiq lotincha qanday?","Processus xiphoideus","Manubrium sterni","Corpus sterni","Incisura jugularis",P("stern",100,138,10)]]],
+["Kalla suyaklari","💀",[
+["Orqa miya bosh miya bilan qaysi teshik orqali tutashadi?","Foramen magnum (ensa suyagi)","Foramen ovale","Canalis opticus","Foramen mentale"],
+["Gipofiz qaysi chuqurchada joylashgan?","Sella turcica (ponasimon suyak)","Fossa mandibularis (chakka)","Fossa glenoidalis (kurak)","Fovea costalis (umurtqa)"],
+["Burun boʻshligʻi tomi va koʻz kosasi devori hosil boʻlishida qaysi suyak ishtirok etadi?","Gʻalvirsimon suyak (os ethmoidale)","Tepa suyagi","Ensa suyagi","Pastki jag"],
+["Chakka suyagining qoyasimon qismida (pars petrosa) nima joylashgan?","Eshitish va muvozanat organi","Gipofiz","Koʻz olmasi","Til"],
+["Pastki jag kalla bilan qaysi birikma orqali bogʻlanadi?","Chakka-pastki jag boʻgʻimi (articulatio temporomandibularis)","Chok (sutura)","Simfiz","Sinxondroz"],
+["Kalla (yon koʻrinish): halqa bilan belgilangan suyakning lotincha nomi?","Os frontale","Os parietale","Os occipitale","Os temporale",P("skull",64,58,12)],
+["Kalla (yon koʻrinish): halqa bilan belgilangan tepa suyagi lotincha qanday?","Os parietale","Os frontale","Os sphenoidale","Os temporale",P("skull",108,42,12)],
+["Kalla (yon koʻrinish): halqa bilan belgilangan ensa suyagi lotincha qanday?","Os occipitale","Os frontale","Os parietale","Os sphenoidale",P("skull",154,80,11)],
+["Kalla (yon koʻrinish): halqa bilan belgilangan chakka suyagi lotincha qanday?","Os temporale","Os parietale","Os zygomaticum","Os occipitale",P("skull",108,100,9)],
+["Kalla (yon koʻrinish): halqa bilan belgilangan harakatchan suyak lotincha qanday?","Mandibula","Maxilla","Os zygomaticum","Os nasale",P("skull",88,146,11)]]],
+["Yuqori oyoq-qoʻl suyaklari","💪",[
+["Umrov suyagi qaysi suyaklar bilan boʻgʻimlashadi?","Toʻsh va kurak (akromion)","Yelka va tirsak","Nay va tirsak","Kurak va qovurgʻa"],
+["Yelka suyagi boshchasi kurakning qaysi chuqurchasiga kiradi?","Fossa glenoidalis (kurak)","Acetabulum (chanoq)","Fossa olecrani (yelka)","Fossa mandibularis (chakka)"],
+["Pronatsiya va supinatsiya harakatlari bilakning qaysi suyaklari orasida kechadi?","Nay va tirsak suyagi","Yelka va kurak","Kaft va barmoq","Umrov va toʻsh"],
+["Kaft usti suyaklari qanday joylashgan?","Proksimal va distal qatorda","Bir qatorda","Tartibsiz","Faqat distal qatorda"],
+["Kurak: halqa bilan belgilangan oʻsiqning lotincha nomi?","Acromion","Processus coracoideus","Spina scapulae","Angulus inferior",P("scap",158,42,12)],
+["Kurak: halqa bilan belgilangan qirra lotincha qanday?","Spina scapulae","Acromion","Fossa subscapularis","Angulus inferior",P("scap",96,50,9)],
+["Kurak: halqa bilan belgilangan qarigʻaysimon oʻsiq lotincha qanday?","Processus coracoideus","Acromion","Spina scapulae","Angulus inferior",P("scap",146,86,9)],
+["Kurak: halqa bilan belgilangan boʻgʻim chuqurchasi lotincha qanday?","Cavitas glenoidalis","Acromion","Processus coracoideus","Spina scapulae",P("scap",124,116,12)]]],
+["Pastki oyoq-qoʻl suyaklari","🦵",[
+["Son suyagi boshchasi chanoqning qaysi chuqurchasiga kiradi?","Vertlug chuqurchasi (acetabulum)","Fossa glenoidalis","Fossa olecrani","Foramen obturatum"],
+["Tizza boʻgʻimini qaysi suyaklar hosil qiladi?","Son, katta boldir va tizza qopqogʻi","Son, kichik boldir va tovon","Chanoq va son","Katta va kichik boldir va panja usti"],
+["Kichik boldir (fibula) qaysi boʻgʻim hosil boʻlishida ishtirok etadi?","Toʻpiq (boldir-panja) boʻgʻimi; tizza boʻgʻimiga kirmaydi","Tizza boʻgʻimining asosiy qismi","Son boʻgʻimi","Kaft boʻgʻimi"],
+["Panja gumbazining (arcus pedis) vazifasi nima?","Yurganda zarbni yumshatish va tayanchni taʼminlash","Qon hosil qilish","Sinovial suyuqlik ishlab chiqarish","Suyakni boʻyiga oʻstirish"],
+["Son suyagi: halqa bilan belgilangan qismning lotincha nomi?","Caput femoris","Collum femoris","Trochanter major","Condylus medialis",P("fem",60,38,14)],
+["Son suyagi: halqa bilan belgilangan qism (boshcha va tana oraligʻi) lotincha qanday?","Collum femoris","Caput femoris","Trochanter major","Epicondylus lateralis",P("fem",82,50,8)],
+["Son suyagi: halqa bilan belgilangan katta sanchqi lotincha qanday?","Trochanter major","Caput femoris","Collum femoris","Condylus lateralis",P("fem",118,46,12)],
+["Son suyagi: halqa bilan belgilangan pastki ichki oʻsiq lotincha qanday?","Condylus medialis","Condylus lateralis","Trochanter major","Caput femoris",P("fem",78,146,13)]]],
+["Suyak birikmalari va boʻgʻimlar","⚙️",[
+["Sinovial suyuqlikning vazifasi nima?","Boʻgʻim yuzalarini moylash va oziqlantirish","Qon hosil qilish","Suyakni qattiqlashtirish","Boʻgʻimni biriktirish"],
+["Eng erkin, koʻp oʻqli harakatni qaysi boʻgʻim shakli taʼminlaydi?","Shar shaklidagi (articulatio spheroidea)","Blok shaklidagi (ginglymus)","Silindrsimon (trochoidea)","Yassi (articulatio plana)"],
+["Tirsak boʻgʻimida bukish va yozish harakati qaysi shaklga mos?","Blok shaklidagi (ginglymus)","Shar shaklidagi","Yassi","Egar shaklidagi"],
+["Boʻgʻim ichi boylamlari va menisklar qaysi boʻgʻimga xos?","Tizza boʻgʻimi","Yelka boʻgʻimi","Barmoq falanga boʻgʻimi","Tirsak boʻgʻimi"],
+["Boʻgʻim sxemasi: halqa bilan belgilangan qatlamning lotincha nomi?","Cartilago articularis","Cavitas articularis","Capsula articularis","Periosteum",P("joint",100,67,8)],
+["Boʻgʻim sxemasi: halqa bilan belgilangan boʻshliq lotincha qanday?","Cavitas articularis","Cartilago articularis","Capsula articularis","Epiphysis",P("joint",100,85,9)],
+["Boʻgʻim sxemasi: halqa bilan belgilangan oʻrovchi qatlam lotincha qanday?","Capsula articularis","Cartilago articularis","Cavitas articularis","Periosteum",P("joint",64,86,8)]]]
+];
+BASE.heart='<rect x="56" y="6" width="13" height="40" rx="5" fill="var(--bn)"/><path d="M108 58 C104 14 146 8 150 44" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round"/><ellipse cx="68" cy="66" rx="28" ry="30" fill="var(--bn)"/><ellipse cx="134" cy="64" rx="26" ry="26" fill="var(--bn)"/><ellipse cx="76" cy="120" rx="34" ry="34" fill="var(--bn)"/><ellipse cx="130" cy="120" rx="38" ry="38" fill="var(--acc)" fill-opacity=".4"/><line x1="102" y1="40" x2="102" y2="152" stroke-width="3"/><line x1="40" y1="92" x2="166" y2="92" stroke-width="2" stroke-dasharray="4 3"/>';
+BASE.brain='<rect x="98" y="108" width="16" height="44" rx="5" fill="var(--bn)"/><ellipse cx="100" cy="70" rx="80" ry="54" fill="var(--bn)"/><ellipse cx="142" cy="128" rx="32" ry="16" fill="var(--acc)" fill-opacity=".45"/><path d="M104 18 L96 76" fill="none" stroke-width="2.5"/><path d="M34 92 Q80 88 124 72" fill="none" stroke-width="2.5"/><path d="M148 26 L152 78" fill="none" stroke-width="2.5"/>';
+
+var JNEW=[
+["Bosh va tana boʻgʻimlari","🧍",[
+["Chakka-pastki jag boʻgʻimining (articulatio temporomandibularis) oʻziga xos belgisi nima?","Ichida boʻgʻim diski (discus articularis) bor, murakkab boʻgʻim","Faqat blok shaklidagi oddiy boʻgʻim","Ichida krestsimon boylamlar bor","Boʻgʻim boʻshligʻi yoʻq, chok orqali birikkan"],
+["Articulatio atlantooccipitalis da qanday harakat boʻladi?","Boshni oldinga va orqaga egish («ha» deganday)","Boshni oʻng-chapga burish («yoʻq» deganday)","Boshni aylantirish 360° da","Harakat boʻlmaydi"],
+["Articulatio atlantoaxialis mediana qaysi shaklga mansub?","Silindrsimon (trochoidea)","Shar shaklidagi (spheroidea)","Blok shaklidagi (ginglymus)","Egar shaklidagi (sellaris)"],
+["Umurtqa tanalari orasidagi birikmaning turi qaysi?","Simfiz (discus intervertebralis orqali)","Chok (sutura)","Sinovial shar boʻgʻim","Sindesmoz (membrana)"],
+["Discus intervertebralis markazidagi yumshoq, jelesimon qism qanday ataladi?","Nucleus pulposus","Anulus fibrosus","Ligamentum flavum","Lig. longitudinale anterius"],
+["Qaysi boylam umurtqa yoylarini oʻzaro bogʻlaydi va tarkibida elastik tola koʻp?","Ligamenta flava","Lig. longitudinale anterius","Lig. supraspinale","Lig. interspinale"],
+["Qovurgʻalar toʻsh bilan qanday birikadi?","I qovurgʻa — togʻay orqali (sinxondroz), II–VII — sinovial boʻgʻim bilan","Hammasi chok orqali","Hammasi simfiz orqali","I–X qovurgʻalar bir xil sinovial boʻgʻim bilan"]]],
+["Yuqori oyoq-qoʻl boʻgʻimlari","💪",[
+["Articulatio humeri qaysi shaklga mansub?","Shar shaklidagi (spheroidea), erkin harakatli","Blok shaklidagi (ginglymus)","Silindrsimon (trochoidea)","Yassi (plana), harakati kam"],
+["Labrum glenoidale ning vazifasi nima?","Boʻgʻim chuqurchasini kengaytirib, chuqurlashtiradi","Sinovial suyuqlik ishlab chiqaradi","Boʻgʻimni qon bilan taʼminlaydi","Boʻgʻim harakatini toʻxtatadi"],
+["Articulatio cubiti qaysi suyaklardan hosil boʻladi?","Yelka, nay va tirsak suyaklari (bitta kapsulada 3 ta boʻgʻim)","Faqat yelka va nay suyagi","Faqat nay va tirsak suyagi","Yelka va kurak suyagi"],
+["Pronatio va supinatio harakatlari qaysi boʻgʻimlarda boʻladi?","Articulationes radioulnares proximalis va distalis","Articulatio humeri","Articulatio radiocarpalis","Articulatio sternoclavicularis"],
+["Articulatio radiocarpalis qaysi shaklga mansub?","Ellipssimon (ellipsoidea)","Blok shaklidagi","Shar shaklidagi","Silindrsimon"],
+["Bosh barmoqning kaft-usti-kaft boʻgʻimi (articulatio carpometacarpalis pollicis) qaysi shaklga mansub?","Egar shaklidagi (sellaris)","Shar shaklidagi","Blok shaklidagi","Yassi"]]],
+["Pastki oyoq-qoʻl boʻgʻimlari","🦵",[
+["Articulatio coxae qaysi shaklga mansub?","Yongʻoqsimon shar (enarthrosis / cotylica)","Blok shaklidagi","Ellipssimon","Yassi"],
+["Son boʻgʻimi ichida joylashgan boylam qaysi?","Lig. capitis femoris","Lig. cruciatum anterius","Lig. collaterale tibiale","Lig. patellae"],
+["Tizza boʻgʻimi ichidagi krestsimon boylamlar qaysilar?","Lig. cruciatum anterius va posterius","Lig. collaterale mediale va laterale","Lig. iliofemorale va ischiofemorale","Lig. talofibulare va calcaneofibulare"],
+["Tizza boʻgʻimidagi menisklar qanday ataladi?","Meniscus medialis va lateralis","Faqat bitta — meniscus medialis","Meniscus anterior va posterior","Meniscus superior va inferior"],
+["Articulatio talocruralis (toʻpiq boʻgʻimi) qaysi shaklga mansub?","Blok shaklidagi (ginglymus)","Shar shaklidagi","Egar shaklidagi","Silindrsimon"],
+["Toʻpiq boʻgʻimida qaysi harakatlar boʻladi?","Panjani bukish (plantar) va yozish (dorsal fleksiya)","Aylana harakat (sirkumduktsiya) erkin","Faqat yon tomonga harakat","Harakat boʻlmaydi"],
+["Qov simfizi (symphysis pubica) qaysi birikma turiga kiradi?","Yarim boʻgʻim (symphysis)","Sinovial boʻgʻim","Chok (sutura)","Sindesmoz (membrana)"]]]
+];
+
+var MUS=[
+["Muskullar haqida umumiy maʼlumot","🧪",[
+["Muskulning boshlanish va yopishish joylari lotincha qanday ataladi?","Origo va insertio","Caput va collum","Venter va tendo","Fascia va bursa"],
+["Qaysi muskul ikki boshli (biceps)?","M. biceps brachii","M. triceps brachii","M. deltoideus","M. brachialis"],
+["M. triceps brachii nechta boshdan iborat?","3 ta (caput longum, laterale, mediale)","2 ta","4 ta","1 ta"],
+["M. biceps brachii ning antagonisti (yelkada) qaysi?","M. triceps brachii","M. brachialis","M. coracobrachialis","M. brachioradialis"],
+["Muskul fassiyasi (fascia) nima?","Muskulni oʻrab turuvchi biriktiruvchi toʻqimali parda","Muskul boshlanadigan suyak chiqigʻi","Muskulga kiruvchi nerv","Muskulning qon tomiri"],
+["Sinovial xaltacha (bursa synovialis) vazifasi nima?","Pay va muskul ishqalanishini kamaytirish","Qon hosil qilish","Suyakni oʻstirish","Nerv impulsini oʻtkazish"]]],
+["Bosh va boʻyin muskullari","🗣️",[
+["Chaynov muskullari qaysi nerv tomonidan innervatsiyalanadi?","N. mandibularis (V juft nerv shoxi)","N. facialis (VII)","N. hypoglossus (XII)","N. accessorius (XI)"],
+["Chaynov muskullariga qaysilar kiradi?","M. masseter, m. temporalis, mm. pterygoidei","M. buccinator, m. orbicularis oris","M. frontalis, m. occipitalis","M. platysma, m. risorius"],
+["Mimik muskullar qaysi nerv orqali innervatsiyalanadi?","N. facialis (VII)","N. trigeminus (V)","N. vagus (X)","N. glossopharyngeus (IX)"],
+["M. orbicularis oculi qanday vazifani bajaradi?","Koʻz qovoqlarini yumadi","Ogʻizni ochadi","Peshonani ajin qiladi","Boshni orqaga egadi"],
+["M. sternocleidomastoideus bir tomonlama qisqarganda bosh qanday harakat qiladi?","Bosh shu tomonga egiladi, yuz qarama-qarshi tomonga buriladi","Bosh faqat oldinga egiladi","Yuz shu tomonga buriladi","Bosh orqaga ketadi"],
+["M. sternocleidomastoideus qaysi nerv bilan innervatsiyalanadi?","N. accessorius (XI)","N. facialis (VII)","N. vagus (X)","N. hypoglossus (XII)"],
+["Til muskullari qaysi nerv bilan innervatsiyalanadi?","N. hypoglossus (XII)","N. glossopharyngeus (IX)","N. facialis (VII)","N. trigeminus (V)"]]],
+["Tana muskullari","🫁",[
+["Asosiy nafas muskuli qaysi?","Diaphragma","M. rectus abdominis","M. trapezius","M. serratus posterior superior"],
+["Aorta diafragmadan qaysi teshik orqali oʻtadi?","Hiatus aorticus","Hiatus oesophageus","Foramen venae cavae","Canalis inguinalis"],
+["Qizilungach diafragmadan qaysi teshik orqali oʻtadi?","Hiatus oesophageus","Hiatus aorticus","Foramen venae cavae","Hiatus saphenus"],
+["Qorin pressini hosil qiluvchi muskullar qaysilar?","M. rectus abdominis, mm. obliqui externus va internus, m. transversus abdominis","M. pectoralis major va minor, m. serratus anterior","M. latissimus dorsi, m. trapezius, mm. rhomboidei","M. psoas major, m. iliacus, m. gluteus maximus"],
+["Linea alba nima?","Qorin toʻgʻri muskullari oʻrtasidagi pay (aponevroz) chizigʻi","Chov kanali","Diafragma pay markazi","Qovurgʻa yoyi"],
+["M. trapezius vazifasi nima?","Kurakni yaqinlashtirish va koʻtarish, boshni orqaga egish","Qovurgʻalarni pastga tushirish","Qorin bosimini oshirish","Tizzani bukish"],
+["M. latissimus dorsi yelkani qanday harakatlantiradi?","Adduksiya qiladi, ichkariga buradi va orqaga tortadi","Yon tomonga 90° koʻtaradi","Faqat tashqariga buradi","Oldinga koʻtaradi"]]],
+["Yuqori oyoq-qoʻl muskullari","💪",[
+["M. deltoideus asosan qanday vazifani bajaradi?","Qoʻlni yon tomonga koʻtaradi (abduksiya)","Tirsakni bukadi","Bilakni pronatsiya qiladi","Yelkani adduksiya qiladi"],
+["M. biceps brachii qaysi nerv bilan innervatsiyalanadi?","N. musculocutaneus","N. radialis","N. ulnaris","N. medianus"],
+["M. triceps brachii qaysi nerv bilan innervatsiyalanadi?","N. radialis","N. musculocutaneus","N. medianus","N. axillaris"],
+["Qaysi muskul rotator manjetga (rotator cuff) kirmaydi?","M. pectoralis major","M. supraspinatus","M. infraspinatus","M. subscapularis"],
+["Bilakning bukuvchi muskullari asosan qaysi nerv bilan innervatsiyalanadi?","N. medianus (va qisman n. ulnaris)","N. radialis","N. axillaris","N. musculocutaneus"],
+["Bilakning yozuvchi muskullari qaysi nerv bilan innervatsiyalanadi?","N. radialis","N. medianus","N. ulnaris","N. musculocutaneus"]]],
+["Pastki oyoq-qoʻl muskullari","🦵",[
+["M. quadriceps femoris qaysi nerv bilan innervatsiyalanadi?","N. femoralis","N. ischiadicus","N. obturatorius","N. gluteus superior"],
+["M. sartorius ning oʻziga xosligi nima?","Tanadagi eng uzun muskul","Tanadagi eng kuchli muskul","Tanadagi eng kichik muskul","Faqat boldirda joylashgan"],
+["Son orqa guruhi (hamstring) muskullari qaysilar?","M. biceps femoris, m. semitendinosus, m. semimembranosus","M. sartorius, m. gracilis, m. pectineus","M. rectus femoris, vastus medialis, vastus lateralis","M. tibialis anterior, m. extensor hallucis longus"],
+["Son orqa guruhi muskullari qaysi nerv bilan innervatsiyalanadi?","N. ischiadicus","N. femoralis","N. obturatorius","N. gluteus superior"],
+["Eng yirik dumba muskuli qaysi?","M. gluteus maximus","M. gluteus medius","M. gluteus minimus","M. piriformis"],
+["Tovon (Axill) payi qaysi muskullarga tegishli?","M. triceps surae (gastrocnemius va soleus)","M. tibialis anterior","M. peroneus longus","M. quadriceps femoris"],
+["Panjani dorsal fleksiya qiluvchi asosiy muskul qaysi?","M. tibialis anterior","M. gastrocnemius","M. soleus","M. tibialis posterior"],
+["Boldirning oldingi guruh muskullari qaysi nerv bilan innervatsiyalanadi?","N. fibularis (peroneus) profundus","N. tibialis","N. femoralis","N. obturatorius"]]]
+];
+
+var VES=[
+["Yurak","🫀",[
+["Yurak devori qatlamlari ichdan tashqariga qanday joylashgan?","Endocardium, myocardium, epicardium","Epicardium, myocardium, endocardium","Myocardium, endocardium, epicardium","Pericardium, endocardium, myocardium"],
+["Oʻng boʻlmacha va oʻng qorincha orasidagi klapan qaysi?","Valva tricuspidalis","Valva mitralis (bicuspidalis)","Valva aortae","Valva trunci pulmonalis"],
+["Chap boʻlmacha va chap qorincha orasidagi klapan qaysi?","Valva mitralis (bicuspidalis)","Valva tricuspidalis","Valva aortae","Valva trunci pulmonalis"],
+["Katta qon aylanish doirasi qayerda boshlanib, qayerda tugaydi?","Chap qorinchada boshlanib, oʻng boʻlmachada tugaydi","Oʻng qorinchada boshlanib, chap boʻlmachada tugaydi","Chap boʻlmachada boshlanib, oʻng qorinchada tugaydi","Oʻng boʻlmachada boshlanib, chap qorinchada tugaydi"],
+["Oʻpka venalari (vv. pulmonales) qayerga quyiladi?","Chap boʻlmachaga","Oʻng boʻlmachaga","Chap qorinchaga","Oʻng qorinchaga"],
+["Yurakni qon bilan taʼminlovchi arteriyalar qaysilar?","Aa. coronariae dextra va sinistra","Aa. carotides communes","Aa. subclaviae","Aa. pulmonales"],
+["Yurak ritmini belgilovchi asosiy yetakchi tugun (pacemaker) qaysi?","Nodus sinuatrialis (Kiss–Flak)","Nodus atrioventricularis (Ashoff–Tavara)","Fasciculus atrioventricularis (His)","Purkinye tolalari"],
+["Yurak sxemasi (rasmga toʻgʻridan qaraganda): halqa bilan belgilangan kamera lotincha nomi?","Atrium dextrum","Atrium sinistrum","Ventriculus dexter","Ventriculus sinister",P("heart",68,64,16)],
+["Yurak sxemasi: halqa bilan belgilangan kamera lotincha nomi?","Atrium sinistrum","Atrium dextrum","Ventriculus sinister","Ventriculus dexter",P("heart",134,62,16)],
+["Yurak sxemasi: halqa bilan belgilangan kamera lotincha nomi?","Ventriculus dexter","Ventriculus sinister","Atrium dextrum","Atrium sinistrum",P("heart",76,122,16)],
+["Yurak sxemasi: halqa bilan belgilangan, devori eng qalin kamera lotincha nomi?","Ventriculus sinister","Ventriculus dexter","Atrium sinistrum","Atrium dextrum",P("heart",130,122,18)],
+["Yurak sxemasi: halqa bilan belgilangan yirik arterial tomir lotincha nomi?","Aorta","Truncus pulmonalis","V. cava superior","A. carotis communis",P("heart",126,21,10)]]],
+["Arteriyalar","🩸",[
+["Aortaning qismlari qaysilar?","Pars ascendens, arcus aortae, pars descendens","Pars anterior, media, posterior","Truncus, bulbus, cauda","Pars dextra va pars sinistra"],
+["Arcus aortae dan oʻngdan chapga qaysi tomirlar chiqadi?","Truncus brachiocephalicus, a. carotis communis sinistra, a. subclavia sinistra","A. carotis communis dextra, a. subclavia dextra, a. vertebralis","Truncus coeliacus, a. mesenterica superior, a. renalis","A. thoracica interna, a. vertebralis, a. axillaris"],
+["Bosh miyani qon bilan taʼminlovchi asosiy arteriyalar qaysilar?","A. carotis interna va a. vertebralis","A. carotis externa va a. facialis","A. subclavia va a. axillaris","A. thyroidea superior va inferior"],
+["Circulus arteriosus cerebri (Willis doirasi) qayerda joylashgan?","Bosh miya asosida","Yurak atrofida","Qorin boʻshligʻida","Chanoq boʻshligʻida"],
+["A. subclavia ning davomi qaysi arteriya?","A. axillaris, keyin a. brachialis","A. radialis","A. femoralis","A. poplitea"],
+["Tirsak chuqurchasida qon bosimi oʻlchanadigan arteriya qaysi?","A. brachialis","A. radialis","A. ulnaris","A. axillaris"],
+["Qorin aortasining toq visseral shoxlari qaysilar?","Truncus coeliacus, a. mesenterica superior, a. mesenterica inferior","A. renalis, a. testicularis (ovarica), a. suprarenalis","A. iliaca communis va a. sacralis mediana","Aa. lumbales va a. phrenica inferior"],
+["A. femoralis ning tizza orqasidagi davomi qaysi?","A. poplitea","A. tibialis anterior","A. fibularis","A. dorsalis pedis"],
+["Bifurcatio aortae (aortaning ikkiga boʻlinishi) qaysi daraja yaqinida?","IV bel umurtqasi","II koʻkrak umurtqasi","XII koʻkrak umurtqasi","I dumgʻaza umurtqasi"]]],
+["Venalar va limfa tizimi","💧",[
+["V. portae jigarga qanday qon olib keladi?","Ovqat hazm trakti, taloq va oshqozon osti bezidan","Faqat oʻpkadan","Yurakdan","Buyraklardan"],
+["V. cava superior qaysi venalar qoʻshilishidan hosil boʻladi?","Vv. brachiocephalicae dextra va sinistra","Vv. iliacae communes","Vv. renales","Vv. hepaticae"],
+["V. cava inferior qaysi venalar qoʻshilishidan hosil boʻladi?","Vv. iliacae communes","Vv. brachiocephalicae","Vv. renales","V. portae va v. lienalis"],
+["Venalardagi qopqoqlar (valvulae venosae) vazifasi nima?","Qonning orqaga oqishiga yoʻl qoʻymaydi","Qon bosimini oshiradi","Qonni kislorod bilan toʻyintiradi","Qon hosil qiladi"],
+["V. saphena magna qayerda joylashgan?","Pastki oyoq-qoʻlning ichki yuzasida, v. femoralis ga quyiladi","Yuqori oyoq-qoʻlning tashqi yuzasida","Boʻyinning yon yuzasida","Qorin devorining orqa yuzasida"],
+["Ductus thoracicus qayerga quyiladi?","Chap vena burchagiga (angulus venosus sinister)","V. cava inferior ga","Oʻng boʻlmachaga","V. portae ga"],
+["Limfa tugunlarining asosiy vazifasi nima?","Limfani filtrlash va immun javob","Qon hosil qilish","Safro ishlab chiqarish","Gormon ishlab chiqarish"]]]
+];
+
+var NER=[
+["Markaziy nerv tizimi","🧠",[
+["Markaziy nerv tizimiga nimalar kiradi?","Bosh miya va orqa miya","Bosh miya nervlari va orqa miya nervlari","Simpatik tugunlar","Nerv pleksuslari"],
+["Bosh miya pardalari tashqaridan ichkariga qanday joylashgan?","Dura mater, arachnoidea, pia mater","Pia mater, arachnoidea, dura mater","Arachnoidea, dura mater, pia mater","Dura mater, pia mater, arachnoidea"],
+["Likvor (liquor cerebrospinalis) asosan qayerda hosil boʻladi?","Qorinchalarning tomir chigallarida (plexus choroideus)","Orqa miya ildizlarida","Gipofizda","Qattiq parda ichida"],
+["Sulcus centralis (Roland egati) nimani ajratib turadi?","Peshona boʻlagini tepa boʻlagidan","Tepa boʻlakni ensa boʻlagidan","Peshona boʻlagini chakka boʻlagidan","Chakka boʻlakni ensa boʻlagidan"],
+["Gyrus precentralis qanday markaz?","Harakat (motor) markazi","Koʻrish markazi","Eshitish markazi","Umumiy sezuvchanlik markazi"],
+["Gyrus postcentralis qanday markaz?","Umumiy sezuvchanlik (teri, muskul sezgisi) markazi","Harakat markazi","Koʻrish markazi","Eshitish markazi"],
+["Koʻrish markazi qaysi boʻlakda joylashgan?","Lobus occipitalis","Lobus frontalis","Lobus temporalis","Lobus parietalis"],
+["Muskul tonusi va harakatlar muvozanatini muvofiqlashtiruvchi boʻlim qaysi?","Cerebellum (miyacha)","Thalamus","Hypothalamus","Lobus frontalis"],
+["Orqa miyada oq va kulrang modda qanday joylashgan?","Kulrang modda markazda, oq modda atrofida","Oq modda markazda, kulrang modda atrofida","Faqat kulrang modda bor","Faqat oq modda bor"],
+["Orqa miya nervlari necha juft?","31 juft","12 juft","24 juft","33 juft"],
+["Bosh miya (yon koʻrinish): halqa bilan belgilangan boʻlak lotincha nomi?","Lobus frontalis","Lobus parietalis","Lobus temporalis","Lobus occipitalis",P("brain",62,52,12)],
+["Bosh miya (yon koʻrinish): halqa bilan belgilangan boʻlak lotincha nomi?","Lobus parietalis","Lobus frontalis","Lobus occipitalis","Lobus temporalis",P("brain",126,46,12)],
+["Bosh miya (yon koʻrinish): halqa bilan belgilangan boʻlak lotincha nomi?","Lobus occipitalis","Lobus parietalis","Lobus frontalis","Lobus temporalis",P("brain",172,70,11)],
+["Bosh miya (yon koʻrinish): halqa bilan belgilangan boʻlak lotincha nomi?","Lobus temporalis","Lobus frontalis","Lobus parietalis","Lobus occipitalis",P("brain",74,104,12)],
+["Bosh miya (yon koʻrinish): halqa bilan belgilangan, pastki orqada joylashgan boʻlim lotincha nomi?","Cerebellum","Truncus encephali","Thalamus","Corpus callosum",P("brain",144,130,10)]]],
+["Bosh miya nervlari","👁️",[
+["Bosh miya nervlari necha juft?","12 juft","10 juft","24 juft","31 juft"],
+["II juft nerv (N. opticus) qanday vazifani bajaradi?","Koʻrish","Hid bilish","Koʻz olmasi harakati","Yuz sezgisi"],
+["Koʻz olmasini harakatlantiruvchi nervlar qaysilar?","III, IV va VI juft","I, II va III juft","V, VII va IX juft","IX, X va XI juft"],
+["N. trigeminus (V) necha asosiy shoxga boʻlinadi?","3 ta (n. ophthalmicus, maxillaris, mandibularis)","2 ta","4 ta","5 ta"],
+["N. facialis (VII) qanday vazifalarni bajaradi?","Mimik muskullarni harakatlantiradi va tilning oldingi 2/3 qismida taʼm sezadi","Chaynov muskullarini harakatlantiradi","Til muskullarini harakatlantiradi","Eshitish va muvozanat"],
+["N. vestibulocochlearis (VIII) qanday vazifani bajaradi?","Eshitish va muvozanat","Koʻrish","Hid bilish","Taʼm bilish"],
+["N. vagus (X) nima uchun «adashgan nerv» deyiladi?","Boʻyin, koʻkrak va qorin boʻshligʻi organlariga tarqaladi","Faqat boshda tarqaladi","Faqat oyoqqa boradi","Faqat yuz muskullariga boradi"],
+["N. accessorius (XI) qaysi muskullarni innervatsiya qiladi?","M. sternocleidomastoideus va m. trapezius","Chaynov muskullarini","Mimik muskullarni","Til muskullarini"],
+["N. hypoglossus (XII) nimani innervatsiya qiladi?","Til muskullarini","Mimik muskullarni","Chaynov muskullarini","Halqum muskullarini"]]],
+["Orqa miya nervlari va chigallar","🔗",[
+["Plexus brachialis qaysi orqa miya segmentlaridan hosil boʻladi?","C5–Th1","C1–C4","Th2–Th12","L1–L4"],
+["N. radialis shikastlanganda qanday belgi paydo boʻladi?","Osilib qolgan kaft (drop hand)","Maymun qoʻli (ape hand)","Panja tushib qolishi (drop foot)","Yelka boʻgʻimi chiqishi"],
+["N. medianus shikastlanganda qanday belgi paydo boʻladi?","Maymun qoʻli (bosh barmoq oppozitsiyasi buziladi)","Osilib qolgan kaft (drop hand)","Panja tushib qolishi (drop foot)","Orqa chiqib qolishi"],
+["N. ulnaris tirsak boʻgʻimida qaysi joydan oʻtadi?","Sulcus nervi ulnaris (tirsak orqasida)","Fossa cubitalis oldidan","Canalis carpi orqali","Sulcus nervi radialis orqali"],
+["N. ischiadicus qaysi pleksusdan hosil boʻladi?","Plexus sacralis","Plexus lumbalis","Plexus brachialis","Plexus cervicalis"],
+["N. femoralis qaysi pleksusdan chiqadi?","Plexus lumbalis (L2–L4)","Plexus sacralis","Plexus brachialis","Plexus cervicalis"],
+["N. ischiadicus qaysi ikki asosiy nervga boʻlinadi?","N. tibialis va n. fibularis (peroneus) communis","N. femoralis va n. obturatorius","N. suralis va n. saphenus","N. gluteus superior va inferior"],
+["N. phrenicus (diafragma nervi) qaysi pleksusdan hosil boʻladi?","Plexus cervicalis (C3–C5)","Plexus brachialis","Plexus lumbalis","Plexus sacralis"]]],
+["Vegetativ nerv tizimi","⚡",[
+["Simpatik nerv tizimi taʼsiri qaysi javobda toʻgʻri koʻrsatilgan?","Yurak urishini tezlashtiradi, qorachiqni kengaytiradi","Yurakni sekinlashtiradi, qorachiqni toraytiradi","Hazm bezlari faoliyatini kuchaytiradi","Bronxlarni toraytiradi"],
+["Simpatik markazlar qayerda joylashgan?","Orqa miya yon shoxlarida (Th1–L2)","Bosh miya poʻstlogʻida","Miyachada","Dumgʻaza segmentlarida (S2–S4)"],
+["Parasimpatik markazlar qayerda joylashgan?","Miya ustuni va dumgʻaza segmentlarida (S2–S4)","Faqat koʻkrak segmentlarida","Bosh miya poʻstlogʻida","Faqat miyachada"],
+["Truncus sympathicus qayerda joylashgan?","Umurtqa pogʻonasining ikki yonida","Orqa miya ichida","Bosh suyagi ichida","Teri ostida"],
+["Parasimpatik tolalarning eng yirik qismi qaysi nerv orqali oʻtadi?","N. vagus (X)","N. facialis (VII)","N. oculomotorius (III)","N. glossopharyngeus (IX)"],
+["Vegetativ reflekslar yoyining somatik reflekslardan asosiy farqi nima?","Efferent yoʻlda vegetativ tugun (ganglion) boʻladi","Afferent yoʻl boʻlmaydi","Tugun hech qachon boʻlmaydi","Faqat bir neyronli boʻladi"]]]
+];
+
+var ORG=[
+["Nafas organlari","🫁",[
+["Hiqildoqning eng katta togʻayi qaysi?","Cartilago thyroidea","Cartilago arytenoidea","Cartilago corniculata","Cartilago cuneiformis"],
+["Ovoz boylamlari orasidagi tirqish qanday ataladi?","Rima glottidis","Rima oris","Rima vestibuli","Rima palpebrarum"],
+["Traxeya (kekirdak) qanday togʻaylardan tuzilgan?","16–20 ta yarim halqa togʻay","5–6 ta toʻliq halqa","30–40 ta halqa togʻay","Togʻay boʻlmaydi"],
+["Oʻng oʻpka nechta boʻlakdan iborat?","3 ta","2 ta","4 ta","5 ta"],
+["Chap oʻpka nechta boʻlakdan iborat?","2 ta","3 ta","4 ta","1 ta"],
+["Gaz almashinuvi oʻpkaning qaysi qismida amalga oshadi?","Alveolalar (alveoli pulmonis)","Bronxlarda","Traxeyada","Plevrada"],
+["Plevra qanday qavatlardan iborat?","Pleura visceralis va pleura parietalis","Pleura interna va media","Pleura anterior va posterior","Pleura dextra va sinistra"]]],
+["Ovqat hazm qilish organlari","🍽️",[
+["Oshqozonning qismlari qaysilar?","Cardia, fundus, corpus, pars pylorica","Caput, collum, corpus, cauda","Bulbus, ampulla, flexura","Apex, basis, margo"],
+["Duodenum ga qaysi yoʻllar ochiladi?","Ductus choledochus va ductus pancreaticus","Ductus thoracicus","Ureter","Ductus hepaticus communis faqat"],
+["Ingichka ichak qismlari qaysilar?","Duodenum, jejunum, ileum","Caecum, colon, rectum","Cardia, fundus, pylorus","Appendix, caecum, ileum"],
+["Appendix vermiformis qaysi ichakda joylashgan?","Caecum","Duodenum","Ileum","Rectum"],
+["Jigarning eng katta boʻlagi qaysi?","Lobus hepatis dexter","Lobus hepatis sinister","Lobus caudatus","Lobus quadratus"],
+["Oʻt pufagining vazifasi nima?","Safroni yigʻish va quyultirish","Safro ishlab chiqarish","Insulin ishlab chiqarish","Ovqatni hazm qilish"],
+["Oshqozon osti bezining endokrin qismi qaysi?","Langergans orolchalari","Acini (ekzokrin qism)","Lobuli hepatis","Glomeruli"],
+["Qorin boʻshligʻini qoplovchi seroz parda qanday ataladi?","Peritoneum","Pleura","Pericardium","Dura mater"]]],
+["Siydik, jinsiy va endokrin organlar","🧬",[
+["Buyrakning struktur-funksional birligi nima?","Nefron","Alveola","Atsinus","Gepatotsit"],
+["Siydik yoʻli (ureter) qayerga quyiladi?","Siydik pufagiga","Buyrak jomiga","Siydik chiqarish kanaliga (urethra)","Oʻn ikki barmoqli ichakka"],
+["Buyrak qayerda joylashgan?","Retroperitoneal, taxminan Th12–L3 darajasida","Qorin boʻshligʻida intraperitoneal","Chanoq boʻshligʻida","Koʻkrak boʻshligʻida"],
+["Qalqonsimon bez (glandula thyroidea) qaysi gormonlarni ishlab chiqaradi?","Tiroksin (T4) va trijodtironin (T3)","Insulin","Kortizol","Adrenalin"],
+["Adrenalin qaysi bezda ishlab chiqariladi?","Buyrak usti bezining magʻiz qavatida","Qalqonsimon bezda","Gipofizda","Epifizda"],
+["Gipofiz (hypophysis) qayerda joylashgan?","Ponasimon suyakning turk egarida (sella turcica)","Chakka suyagining boʻgʻim chuqurchasida","Ensa suyagi katta teshigi yonida","Koʻz kosasi ichida"]]]
+];
+
+var JS=OST.pop();
+var C=[
+["Suyaklar (Osteologia)","🦴",OST],
+["Boʻgʻimlar (Artrologia)","⚙️",[JS].concat(JNEW)],
+["Muskullar (Miologia)","💪",MUS],
+["Qon tomirlar (Angiologia)","🫀",VES],
+["Nervlar (Nevrologia)","🧠",NER],
+["Ichki organlar (Splanxnologia)","🫁",ORG]
+];
+var ALL=[],CA=[],seen0={};
+C.forEach(function(c,ci){CA[ci]=[];c[2].forEach(function(s){s[2].forEach(function(x){var k=x[0]+"|"+x[1];if(!seen0[k]){seen0[k]=1;ALL.push(x);CA[ci].push(x)}})})});
+var cur=-1;
+var LIM=30,PTS=10,B={};
+try{B=JSON.parse(localStorage.getItem("anat-best")||"{}")}catch(e){B={}}
+var $=function(i){return document.getElementById(i)};
+var L,i,score,n,t0,tick,done,key,last;
+function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
+function show(k){["s0","s1","s2"].forEach(function(s,j){$(s).classList.toggle("hide",j!==k)})}
+function mixUi(){
+  var pool=cur<0?ALL:CA[cur];
+  $("mh").textContent=cur<0?"Aralash viktorina (barcha yoʻnalishlardan)":"Aralash viktorina ("+C[cur][0]+")";
+  [].forEach.call(document.querySelectorAll(".mix button"),function(b){var n=+b.dataset.n;b.style.display=(n===10||pool.length>=n)?"":"none"});
+}
+function home(){
+  cur=-1;$("tt").textContent="🩻 Anatomiya viktorinasi";$("bk").classList.add("hide");
+  $("in").textContent="Anatomiya · 1-kurs talabalari uchun. Avval yoʻnalishni tanlang (suyak, boʻgʻim, muskul, qon tomir, nerv, ichki organ), keyin boʻlimni. Rasmli savollarda qizil halqa bilan belgilangan qismni lotincha nomi bilan toping. Har bir savolga 30 soniya, toʻgʻri javob 10 balldan (tez javobda koʻproq) boshlab 5 ballgacha.";
+  var h=$("secs");h.innerHTML="";
+  C.forEach(function(c,ci){
+    var b=document.createElement("button");b.className="var";
+    b.innerHTML="<span>"+c[1]+" "+c[0]+"</span><small>"+CA[ci].length+" savol</small>";
+    b.onclick=function(){cat(ci)};h.appendChild(b);
+  });
+  mixUi();show(0);
+}
+function cat(ci){
+  cur=ci;$("tt").textContent=C[ci][1]+" "+C[ci][0];$("bk").classList.remove("hide");
+  $("in").textContent="Boʻlimni tanlang. Har bir savolga 30 soniya, toʻgʻri javob 10 balldan (tez javobda koʻproq) boshlab 5 ballgacha. 60% dan yuqori natijaga sertifikat beriladi.";
+  var h=$("secs");h.innerHTML="";
+  C[ci][2].forEach(function(s,k){
+    var b=document.createElement("button");b.className="var";
+    var key="s"+ci+"_"+k,bs=B[key];
+    b.innerHTML="<span>"+s[1]+" "+s[0]+"</span><small>"+s[2].length+" savol"+(bs!=null?" · "+bs+"%":"")+"</small>";
+    b.onclick=function(){start(s[2],key,s[0])};h.appendChild(b);
+  });
+  mixUi();show(0);window.scrollTo(0,0);
+}
+function start(list,k,label,c){
+  last=[list,k,label,c];key=k;
+  var sn={};L=sh(list).filter(function(x){var k=x[0]+"|"+x[1];return sn[k]?0:(sn[k]=1)});if(c)L=L.slice(0,c);
+  n=L.length;i=0;score=0;$("lb").textContent=label;show(1);render();
+}
+function render(){
+  var q=L[i];done=false;
+  $("pg").textContent="Savol "+(i+1)+" / "+n;
+  $("sc").textContent="Ball: "+score;
+  $("q").textContent=q[0];var im=$("im");if(q[5]){im.innerHTML=IMG[q[5]];im.classList.remove("hide")}else{im.innerHTML="";im.classList.add("hide")}
+  $("ms").textContent="";
+  $("nx").classList.add("hide");
+  $("nx").textContent=i===n-1?"Natijani koʻrish":"Keyingisi";
+  var box=$("op");box.innerHTML="";
+  sh(q.slice(1,5)).forEach(function(o){
+    var b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=function(){pick(b,o===q[1])};box.appendChild(b);
+  });
+  t0=Date.now();clearInterval(tick);
+  tick=setInterval(upd,100);upd();
+}
+function upd(){
+  var e=(Date.now()-t0)/1000,r=Math.max(0,LIM-e);
+  $("pb").style.width=(r/LIM*100)+"%";
+  $("tm").textContent="⏱ "+Math.ceil(r)+" s";
+  if(r<=0&&!done){fin(null,false,"Vaqt tugadi! 0 ball",0)}
+}
+function pick(b,ok){
+  if(done)return;
+  var e=(Date.now()-t0)/1000,p=ok?Math.max(5,Math.round(PTS-e/LIM*5)):0;
+  fin(b,ok,ok?"Toʻgʻri! +"+p+" ball":"Notoʻgʻri. 0 ball",p);
+}
+function fin(b,ok,msg,p){
+  done=true;clearInterval(tick);
+  var c=L[i][1];
+  [].forEach.call($("op").children,function(e){
+    if(e.textContent===c)e.classList.add("ok");
+    e.disabled=true;
+  });
+  if(b&&!ok)b.classList.add("bad");
+  score+=p;
+  $("sc").textContent="Ball: "+score;
+  $("ms").textContent=msg;$("ms").style.color=ok?"var(--ok)":"var(--bad)";
+  $("nx").classList.remove("hide");
+}
+function result(){
+  var max=n*PTS,pc=Math.round(score/max*100),g=Math.round(score/max*100)/10;
+  show(2);
+  $("rs").textContent=score+" / "+max;
+  $("rm").textContent="Foiz: "+pc+"%";
+  $("rg").textContent="Baho (10 ballik tizimda): "+g+" / 10";
+  var ok=pc>=60;$("cw").classList.toggle("hide",!ok);
+  if(ok){
+    var nmi=$("nm");try{nmi.value=nmi.value||localStorage.getItem("ost-name")||""}catch(e){}
+    var d=new Date(),f=function(x){return(x<10?"0":"")+x};
+    $("cb").textContent=last[2]+" boʻyicha viktorinani muvaffaqiyatli yakunladi";
+    $("cd").textContent="Ball: "+score+" / "+max+" · Baho: "+g+" / 10 · "+(pc>=85?"Aʼlo":pc>=70?"Yaxshi":"Qoniqarli")+" daraja";
+    $("cs").textContent=f(d.getDate())+"."+f(d.getMonth()+1)+"."+d.getFullYear();
+    nmUp();
+  }else{$("rm").textContent+=" · Sertifikat uchun kamida 60% kerak, yana urinib koʻring!"}
+  if(B[key]==null||pc>B[key]){B[key]=pc;try{localStorage.setItem("anat-best",JSON.stringify(B))}catch(e){}}
+}
+document.querySelectorAll(".mix button").forEach(function(b){
+  b.onclick=function(){var c=+b.dataset.n,pool=cur<0?ALL:CA[cur];start(pool,"m"+cur+"_"+c,cur<0?"Aralash viktorina":C[cur][0]+" · aralash",c)};
+});
+$("bk").onclick=home;
+$("nx").onclick=function(){i++;if(i>=n)result();else render()};
+$("again").onclick=function(){start(last[0],last[1],last[2],last[3])};
+function nmUp(){var v=$("nm").value.trim();$("cn").textContent=v||"Ism va familiyangiz";try{localStorage.setItem("ost-name",v)}catch(e){}}
+$("nm").oninput=nmUp;
+$("menu").onclick=function(){if(cur>=0)cat(cur);else home()};
+home();
+})();
+</script>
+</body>
+</html>
